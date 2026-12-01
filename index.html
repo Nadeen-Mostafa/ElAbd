@@ -354,6 +354,9 @@ html[lang="en"] .how-steps li::before{content:counter(s)}
   .en-t{font-size:13vw}
 }
 
+html[lang="en"] .h2-title{justify-content:space-between;padding-block:1vh 2vh}
+html[lang="en"] .h2-title span{align-self:center}
+html[lang="en"] .h2-cookie{width:min(26vw,380px)}
 /* ===== v2: enter through the stamp ===== */
 #enter{padding:0;background:var(--cream)}
 .en-track{height:340vh;position:relative}
@@ -1334,7 +1337,7 @@ const map=$('#map'); if (map) new MutationObserver(()=>{ if(RM) return; const w=
 
 /* 8. The stamp: a menqash cursor that leaves the kahk pattern where you click */
 if (!RM && matchMedia('(pointer:fine)').matches) {
-  document.body.classList.add('stampy');
+  
   const mark = '<svg viewBox="-40 -40 80 80" width="64" height="64"><g fill="none" stroke="#9E1B32" stroke-width="2.4" stroke-linecap="round"><circle r="34"/>'+Array.from({length:12},(_,i)=>`<path d="M0-28V-10" transform="rotate(${i*30})"/>`).join('')+'<circle r="6"/></g></svg>';
   document.addEventListener('pointerdown', e => { if (e.target.closest('#pickup-demo,iframe,input')) return;
     const m=document.createElement('div'); m.className='stamp-mark'; m.innerHTML=mark; m.style.left=e.clientX+'px'; m.style.top=e.clientY+'px'; document.body.appendChild(m); setTimeout(()=>m.remove(),950); });
