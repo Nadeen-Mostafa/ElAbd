@@ -402,9 +402,9 @@ html[lang="en"] .h2-cookie{width:min(26vw,380px)}
 /* story: sticky photo + giant years */
 .story2{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
 .st-media{position:sticky;top:110px;height:calc(100vh - 150px)}
-.st-photo{height:100%;border-radius:200px 200px 16px 16px}
+.st-photo{height:100%}
 .st-photo img{filter:sepia(.35) contrast(1.05)}
-.st-badge{position:absolute;bottom:-18px;inset-inline-start:-18px;width:150px;height:150px;border-radius:50%;background:var(--crimson);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 20px 40px -20px rgba(110,15,34,.6)}
+.st-badge{position:absolute;z-index:3;bottom:-18px;inset-inline-start:-18px;width:150px;height:150px;border-radius:50%;background:var(--crimson);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 20px 40px -20px rgba(110,15,34,.6)}
 .st-badge small{font-size:13px;opacity:.85}.st-badge b{font:700 38px/1 'Marhey',var(--f-display)}
 .st-list h2{margin-bottom:8vh}
 .st-row{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line)}
@@ -492,6 +492,15 @@ footer{position:relative;overflow:hidden;padding-top:0!important}
 .sign{font:700 clamp(120px,26vw,420px)/.9 'Marhey',var(--f-display);color:var(--crimson);text-align:center;opacity:.9;margin-bottom:-.12em;white-space:nowrap}
 footer .wrap{padding-top:28px;padding-bottom:28px}
 
+.st-photos{position:relative;height:100%;border-radius:200px 200px 16px 16px;overflow:hidden;background:var(--line)}
+.st-photos .st-photo{position:absolute;inset:0;height:100%;border-radius:0;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.st-photos .st-photo img{transform:scale(1.15);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.st-photos .st-photo.on{clip-path:inset(0 0 0 0);z-index:1}
+.st-photos .st-photo.on img{transform:scale(1)}
+.st-photos .st-photo.was{clip-path:inset(0 0 0 0);z-index:0}
+.st-cap{position:absolute;inset-inline-start:24px;top:46%;background:rgba(42,20,16,.78);color:#FBF4E6;font:700 18px var(--f-body);padding:8px 16px;border-radius:999px;opacity:0;transform:translateY(10px);transition:opacity .4s .5s,transform .4s .5s}
+.st-photo.on .st-cap{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.st-photos .st-photo,.st-photos .st-photo img,.st-cap{transition:none}}
 /* stamp motif strip */
 .motif{height:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23C9A14A' stroke-width='1.4'%3E%3Ccircle cx='28' cy='14' r='10'/%3E%3Ccircle cx='28' cy='14' r='4'/%3E%3Cpath d='M28 4v6M28 18v6M18 14h6M32 14h6'/%3E%3C/g%3E%3C/svg%3E");opacity:.8}
 
@@ -750,12 +759,12 @@ footer .wrap{padding-top:28px;padding-bottom:28px}
 <section id="story" aria-labelledby="storyT">
   <div class="wrap story2">
     <div class="st-media">
-      <div class="ph st-photo" data-alt="شارع طلعت حرب"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/CairoTalaatHarbToEast.jpg?width=900" alt="شارع طلعت حرب في وسط البلد" loading="lazy"></div>
+      <div class="st-photos"><div class="ph st-photo on" data-i="0" data-alt="شارع طلعت حرب في وسط البلد"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/CairoTalaatHarbToEast.jpg?width=1000" alt="شارع طلعت حرب في وسط البلد" loading="eager"><span class="st-cap" data-en="Talaat Harb, 1974">طلعت حرب، ١٩٧٤</span></div><div class="ph st-photo" data-i="1" data-alt="شارع ٢٦ يوليو في وسط البلد"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/26_July_Street_in_Cairo_in_2010.jpg?width=1000" alt="شارع ٢٦ يوليو في وسط البلد" loading="lazy"><span class="st-cap" data-en="26th of July St, 1996">شارع ٢٦ يوليو، ١٩٩٦</span></div><div class="ph st-photo" data-i="2" data-alt="محل في القاهرة بالليل"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shopping_in_the_spotlight_(Cairo).jpg?width=1000" alt="محل في القاهرة بالليل" loading="lazy"><span class="st-cap" data-en="Everywhere, 2011">في كل حتة، ٢٠١١</span></div><div class="ph st-photo" data-i="3" data-alt="زحمة شارع طلعت حرب"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Busy_Talaat_Harb_street_in_Cairo_near_Tahrir_Square.JPG?width=1000" alt="زحمة شارع طلعت حرب" loading="lazy"><span class="st-cap" data-en="Still crowded, 2024">ولسه نفس الزحمة، ٢٠٢٤</span></div></div>
       <div class="st-badge" aria-hidden="true"><small data-en="Year">سنة</small><b id="stYear">١٩٧٤</b></div>
     </div>
     <div class="st-list">
       <h2 id="storyT" data-en="From one shop to 50 years">من محل في طلعت حرب لـ ٥٠ سنة</h2>
-      <article class="st-row" data-y="1974" data-ya="١٩٧٤"><span class="st-yr" data-en="1974">١٩٧٤</span><h3 data-en="The first shop">أول محل</h3><p data-en="Talaat Harb St, downtown Cairo.">شارع طلعت حرب، وسط البلد.</p></article><article class="st-row" data-y="1996" data-ya="١٩٩٦"><span class="st-yr" data-en="1996">١٩٩٦</span><h3 data-en="Second branch">الفرع التاني</h3><p data-en="26th of July St.">شارع ٢٦ يوليو.</p></article><article class="st-row" data-y="2011" data-ya="٢٠١١"><span class="st-yr" data-en="2011">٢٠١١</span><h3 data-en="Seasons go everywhere">المواسم في كل حتة</h3><p data-en="Ramadan nuts, Eid kahk and Mawlid halawa reach supermarkets.">ياميش رمضان وكحك العيد وحلاوة المولد بقوا في السوبرماركت.</p></article><article class="st-row" data-y="2024" data-ya="٢٠٢٤"><span class="st-yr" data-en="2024">٢٠٢٤</span><h3 data-en="50 years">٥٠ سنة</h3><p data-en="And still the same crowd on Eid eve.">ولسه نفس الزحمة ليلة العيد.</p></article>
+      <article class="st-row" data-i="0" data-y="1974" data-ya="١٩٧٤"><span class="st-yr" data-en="1974">١٩٧٤</span><h3 data-en="The first shop">أول محل</h3><p data-en="Talaat Harb St, downtown Cairo.">شارع طلعت حرب، وسط البلد.</p></article><article class="st-row" data-i="1" data-y="1996" data-ya="١٩٩٦"><span class="st-yr" data-en="1996">١٩٩٦</span><h3 data-en="Second branch">الفرع التاني</h3><p data-en="26th of July St.">شارع ٢٦ يوليو.</p></article><article class="st-row" data-i="2" data-y="2011" data-ya="٢٠١١"><span class="st-yr" data-en="2011">٢٠١١</span><h3 data-en="Seasons go everywhere">المواسم في كل حتة</h3><p data-en="Ramadan nuts, Eid kahk and Mawlid halawa reach supermarkets.">ياميش رمضان وكحك العيد وحلاوة المولد بقوا في السوبرماركت.</p></article><article class="st-row" data-i="3" data-y="2024" data-ya="٢٠٢٤"><span class="st-yr" data-en="2024">٢٠٢٤</span><h3 data-en="50 years">٥٠ سنة</h3><p data-en="And still the same crowd on Eid eve.">ولسه نفس الزحمة ليلة العيد.</p></article>
       <p class="note-src" data-en="Dates from El Abd's official site. Other sources give older founding years.">التواريخ من موقع العبد الرسمي. في مصادر تانية بتذكر سنين تأسيس أقدم.</p>
     </div>
   </div>
@@ -882,8 +891,8 @@ footer .wrap{padding-top:28px;padding-bottom:28px}
   <div class="sign" aria-hidden="true">العبد</div>
   <div class="wrap">
     <p data-en="An unofficial portfolio concept by Nadeen Mostafa. Not affiliated with or endorsed by El Abd Patisserie, and it doesn't take orders.">Concept غير رسمي من تصميم Nadeen Mostafa لأغراض البورتفوليو. مالوش علاقة بحلواني العبد ولا معتمد منه، ومش بيستقبل طلبات.</p>
-    <p class="credits ar-only" style="width:100%;order:3">صور المنتجات واللوجو والأسعار من <a href="https://elabdfoods.com/ar" target="_blank" rel="noopener">elabdfoods.com</a> (نوفمبر ٢٠٢٦) وملك حلواني العبد. صور المطبخ والشارع: <a href="https://commons.wikimedia.org/wiki/Category:Cuisine_of_Egypt" target="_blank" rel="noopener">Wikimedia Commons — Cuisine of Egypt</a>، <a href="https://commons.wikimedia.org/wiki/File:CairoTalaatHarbToEast.jpg" target="_blank" rel="noopener">Talaat Harb St</a>، <a href="https://commons.wikimedia.org/wiki/File:Vegan_Basbousa_by_Uncle_Lou%27s_Kitchen.jpg" target="_blank" rel="noopener">Basbousa — Uncle Lou's Kitchen</a>. كل صورة بترخيصها الحر الموجود في صفحتها.</p>
-    <p class="credits en-only" style="width:100%;order:3">Product photos, logo and prices from <a href="https://elabdfoods.com/en" target="_blank" rel="noopener">elabdfoods.com</a> (Nov 2026), property of El Abd Patisserie. Kitchen and street photos: <a href="https://commons.wikimedia.org/wiki/Category:Cuisine_of_Egypt" target="_blank" rel="noopener">Wikimedia Commons — Cuisine of Egypt</a>, <a href="https://commons.wikimedia.org/wiki/File:CairoTalaatHarbToEast.jpg" target="_blank" rel="noopener">Talaat Harb St</a>, <a href="https://commons.wikimedia.org/wiki/File:Vegan_Basbousa_by_Uncle_Lou%27s_Kitchen.jpg" target="_blank" rel="noopener">Basbousa — Uncle Lou's Kitchen</a>. Each under the free license on its page.</p>
+    <p class="credits ar-only" style="width:100%;order:3">صور المنتجات واللوجو والأسعار من <a href="https://elabdfoods.com/ar" target="_blank" rel="noopener">elabdfoods.com</a> (نوفمبر ٢٠٢٦) وملك حلواني العبد. صور المطبخ والشارع: <a href="https://commons.wikimedia.org/wiki/Category:Cuisine_of_Egypt" target="_blank" rel="noopener">Wikimedia Commons — Cuisine of Egypt</a>، <a href="https://commons.wikimedia.org/wiki/File:CairoTalaatHarbToEast.jpg" target="_blank" rel="noopener">Talaat Harb St</a>، <a href="https://commons.wikimedia.org/wiki/File:26_July_Street_in_Cairo_in_2010.jpg" target="_blank" rel="noopener">26 July St — Maher27777</a>، <a href="https://commons.wikimedia.org/wiki/File:Shopping_in_the_spotlight_(Cairo).jpg" target="_blank" rel="noopener">Shopping in the spotlight — Frank Schulenburg</a>، <a href="https://commons.wikimedia.org/wiki/File:Busy_Talaat_Harb_street_in_Cairo_near_Tahrir_Square.JPG" target="_blank" rel="noopener">Busy Talaat Harb St</a>، <a href="https://commons.wikimedia.org/wiki/File:Vegan_Basbousa_by_Uncle_Lou%27s_Kitchen.jpg" target="_blank" rel="noopener">Basbousa — Uncle Lou's Kitchen</a>. كل صورة بترخيصها الحر الموجود في صفحتها.</p>
+    <p class="credits en-only" style="width:100%;order:3">Product photos, logo and prices from <a href="https://elabdfoods.com/en" target="_blank" rel="noopener">elabdfoods.com</a> (Nov 2026), property of El Abd Patisserie. Kitchen and street photos: <a href="https://commons.wikimedia.org/wiki/Category:Cuisine_of_Egypt" target="_blank" rel="noopener">Wikimedia Commons — Cuisine of Egypt</a>, <a href="https://commons.wikimedia.org/wiki/File:CairoTalaatHarbToEast.jpg" target="_blank" rel="noopener">Talaat Harb St</a>, <a href="https://commons.wikimedia.org/wiki/File:26_July_Street_in_Cairo_in_2010.jpg" target="_blank" rel="noopener">26 July St — Maher27777</a>, <a href="https://commons.wikimedia.org/wiki/File:Shopping_in_the_spotlight_(Cairo).jpg" target="_blank" rel="noopener">Shopping in the spotlight — Frank Schulenburg</a>, <a href="https://commons.wikimedia.org/wiki/File:Busy_Talaat_Harb_street_in_Cairo_near_Tahrir_Square.JPG" target="_blank" rel="noopener">Busy Talaat Harb St</a>, <a href="https://commons.wikimedia.org/wiki/File:Vegan_Basbousa_by_Uncle_Lou%27s_Kitchen.jpg" target="_blank" rel="noopener">Basbousa — Uncle Lou's Kitchen</a>. Each under the free license on its page.</p>
     <div style="display:flex;gap:18px"><a href="https://elabdfoods.com/ar" target="_blank" rel="noopener" data-en="Official site ↗">الموقع الرسمي ↗</a><a href="tel:17111" data-en="17111">١٧١١١</a></div>
   </div>
 </footer>
@@ -1244,7 +1253,7 @@ function film(){ if(!wide()){ row.style.transform=''; return; }
   const n=Math.min(6,1+Math.floor(p*6)); fn.textContent=isEN()?n:ar(n); }
 // story: the badge follows the row in view
 const rows=$$('.st-row'), yb=$('#stYear');
-const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ rows.forEach(r=>r.classList.toggle('on',r===e.target)); yb.textContent=isEN()?e.target.dataset.y:e.target.dataset.ya; } }),{rootMargin:'-45% 0px -45% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ rows.forEach(r=>r.classList.toggle('on',r===e.target)); yb.textContent=isEN()?e.target.dataset.y:e.target.dataset.ya; const i=e.target.dataset.i; document.querySelectorAll('.st-photos .st-photo').forEach(ph=>{ const on=ph.dataset.i===i; if(ph.classList.contains('on')&&!on){ ph.classList.remove('on'); ph.classList.add('was'); setTimeout(()=>ph.classList.remove('was'),950);} else if(on){ ph.classList.add('on'); } }); } }),{rootMargin:'-45% 0px -45% 0px'});
 rows.forEach(r=>io.observe(r));
 // price board: product floats by the cursor
 const fl=$('#plFloat'), fimg=fl.querySelector('img');
